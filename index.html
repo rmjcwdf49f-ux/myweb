@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
+<!-- saved from url=(0024)https://huyxa.pages.dev/ -->
+<html lang="zh-CN" data-theme="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <!-- IE 强制重定向检测 -->
 <script>
   if (/*@cc_on!@*/false || !!document.documentMode) {
@@ -24,8 +24,8 @@
   --surface: rgba(245,236,215,0.92);
   --surface-solid: #f5ecd7;
   --shadow: 0 16px 48px rgba(60,48,32,0.13);
-  --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
-  --font-sans: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 html[data-theme="dark"] {
   --paper: #1a1712;
@@ -557,11 +557,11 @@ input[type=range]:focus { outline: none; }
   * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 </style>
-</head>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script></head>
 <body>
 
 <div id="wallpaper"></div>
-<video id="wallpaperVideo" autoplay muted loop playsinline></video>
+<video id="wallpaperVideo" autoplay="" muted="" loop="" playsinline=""></video>
 
 <div class="page">
 
@@ -573,9 +573,9 @@ input[type=range]:focus { outline: none; }
       </button>
       <button class="top-btn" id="btnDouyin">作者抖音</button>
       <button class="top-btn" id="btnLang">语言</button>
-      <a class="top-btn login-btn" id="loginTip" href="login.html">入卷</a>
+      <a class="top-btn login-btn" id="loginTip" href="javascript:void(0)" title="点击查看个人主页" style="display: inline-flex; align-items: center;">入卷者 · <strong style="font-weight:500;">huyxa</strong></a>
       <a class="top-btn github" href="https://github.com/rmjcwdf49f-ux/myweb" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .3.21.67.8.55A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .3.21.67.8.55A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path></svg>
         GitHub
       </a>
       <button class="top-btn" id="themeBtn">主题</button>
@@ -584,12 +584,12 @@ input[type=range]:focus { outline: none; }
 
   <main class="main">
 
-    <div class="hero-title fade-item">
+    <div class="hero-title fade-item visible">
       <h1><span>MC 玩家工具站</span></h1>
       <p class="hero-sub">方块千秋 · 自留雅地</p>
     </div>
 
-    <section class="scroll-item fade-item">
+    <section class="scroll-item fade-item visible">
       <h2><span class="mark"></span>游艺下载</h2>
       <div class="link-row">
         <button class="entry-link" data-frame="安卓版 MC 基岩版下载|https://mcarc.top/">安卓版 MC 基岩版下载</button>
@@ -598,7 +598,7 @@ input[type=range]:focus { outline: none; }
       </div>
     </section>
 
-    <section class="scroll-item fade-item">
+    <section class="scroll-item fade-item visible">
       <h2><span class="mark"></span>联机之所</h2>
       <div class="link-row">
         <button class="entry-link disabled">加入我的 MC 基岩版服务器（停服）</button>
@@ -606,7 +606,7 @@ input[type=range]:focus { outline: none; }
       </div>
     </section>
 
-    <section class="scroll-item fade-item">
+    <section class="scroll-item fade-item visible">
       <h2><span class="mark"></span>云游之界</h2>
       <div class="link-row">
         <button class="entry-link accent" id="btnMc">我的世界MCJS · 内嵌窗</button>
@@ -680,7 +680,7 @@ input[type=range]:focus { outline: none; }
 <!-- ========== 静态弹窗 ========== -->
 
 <!-- 个人主页 -->
-<div class="win" id="profileWin" style="width:min(360px,92vw);">
+<div class="win" id="profileWin" style="width:min(360px,92vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">个人主页</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -714,10 +714,10 @@ input[type=range]:focus { outline: none; }
       <button class="top-btn" id="profLogoutBtn" style="flex:1;justify-content:center;color:var(--vermilion);border-color:var(--vermilion);">退出</button>
     </div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 音乐播放器窗口 -->
-<div class="win" id="musicWin" style="width:min(360px,92vw);">
+<div class="win" id="musicWin" style="width:min(360px,92vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">古风音乐盒</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -728,14 +728,14 @@ input[type=range]:focus { outline: none; }
       择本地佳音<input type="file" id="musicFileInput" accept="audio/*" style="display:none;">
     </label>
     <div id="audioPlayerContainer" style="display:none;margin-top:10px;">
-      <audio id="audioPlayer" controls style="width:100%;outline:none;border-radius:6px;"></audio>
+      <audio id="audioPlayer" controls="" style="width:100%;outline:none;border-radius:6px;"></audio>
       <div id="musicName" style="font-size:12px;color:var(--ink-subtle);margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
     </div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 主题窗口 -->
-<div class="win" id="themeWin" style="width:min(380px,92vw);">
+<div class="win" id="themeWin" style="width:min(380px,92vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">主题与壁纸</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -744,7 +744,7 @@ input[type=range]:focus { outline: none; }
     <div style="margin-bottom:16px;">
       <div style="font-size:12px;letter-spacing:.16em;color:var(--ink-subtle);font-family:var(--font-sans);margin-bottom:10px;">配色</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="mode-btn" data-mode="light">宣纸白</button>
+        <button class="mode-btn active" data-mode="light">宣纸白</button>
         <button class="mode-btn" data-mode="qingyun">青云绿</button>
         <button class="mode-btn" data-mode="qinghua">青花瓷</button>
         <button class="mode-btn" data-mode="sakura">樱花粉</button>
@@ -773,10 +773,10 @@ input[type=range]:focus { outline: none; }
       <input type="range" id="wallOpacity" min="0" max="1" step="0.02" value="0.14">
     </div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 语言窗口 -->
-<div class="win" id="langWin" style="width:min(280px,88vw);">
+<div class="win" id="langWin" style="width:min(280px,88vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">择言语</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -784,13 +784,14 @@ input[type=range]:focus { outline: none; }
   <div class="win-body">
     <ul class="lang-list">
       <li class="active" data-lang="wenyan">文言文</li>
+      <li data-lang="zhCN">简体中文</li>
     </ul>
-    <p style="font-size:11px;color:var(--ink-subtle);font-family:var(--font-sans);margin-top:12px;text-align:center;">其余言语，后续添之</p>
+    <p style="font-size:11px;color:var(--ink-subtle);font-family:var(--font-sans);margin-top:12px;text-align:center;">切换后登录页会同步</p>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 作者抖音 -->
-<div class="win" id="douyinWin" style="width:min(300px,88vw);">
+<div class="win" id="douyinWin" style="width:min(300px,88vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">作者抖音</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -799,10 +800,10 @@ input[type=range]:focus { outline: none; }
     <div style="font-size:22px;letter-spacing:.08em;color:var(--vermilion);padding:14px 0 8px;font-weight:500;">mc_huyxa</div>
     <div style="font-size:12px;color:var(--ink-subtle);font-family:var(--font-sans);letter-spacing:.1em;line-height:1.8;">开抖音寻此号<br>即可遇知音</div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- PCL 下载 -->
-<div class="win" id="pclWin" style="width:min(400px,90vw);">
+<div class="win" id="pclWin" style="width:min(400px,90vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">PCL 2.13 下载</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -812,13 +813,13 @@ input[type=range]:focus { outline: none; }
       因某讲席之时，家长幼童于某服充钱，家长举告PCL，新版PCL遂闭源Minecraft下载。本站特供PCL 2.13，安全无毒。
     </p>
     <div style="text-align:center;">
-      <a href="./Plain Craft Launcher 2.exe" download class="entry-link accent" style="padding:10px 24px;">下载 PCL 2.13 启动器</a>
+      <a href="https://huyxa.pages.dev/Plain%20Craft%20Launcher%202.exe" download="" class="entry-link accent" style="padding:10px 24px;">下载 PCL 2.13 启动器</a>
     </div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- Java 服务器 -->
-<div class="win" id="javaWin" style="width:min(340px,90vw);">
+<div class="win" id="javaWin" style="width:min(340px,90vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">Java 版服务器信息</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -828,10 +829,10 @@ input[type=range]:focus { outline: none; }
     <div id="javaAddr" style="border:1px dashed var(--gold);padding:10px 12px;font-size:15px;letter-spacing:.06em;cursor:pointer;text-align:center;transition:all .2s;">cn-hk1.mfrp.space:64032</div>
     <p style="font-size:11px;color:var(--ink-subtle);font-family:var(--font-sans);margin-top:8px;text-align:center;">轻触此处，地址自入囊中</p>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 服务器状态查询 -->
-<div class="win iframe-win" id="statusWin" style="width:min(860px,92vw);height:min(620px,82vh);">
+<div class="win iframe-win" id="statusWin" style="width:min(860px,92vw);height:min(620px,82vh);" data-inited="1">
   <div class="win-header">
     <span class="win-title">服务器状态查询</span>
     <div class="win-actions">
@@ -840,29 +841,29 @@ input[type=range]:focus { outline: none; }
     </div>
   </div>
   <div class="win-body">
-    <iframe src="https://mcsrvstat.us/" allowfullscreen></iframe>
+    <iframe src="./MC 玩家工具站 · 古风版_files/saved_resource.html" allowfullscreen=""></iframe>
   </div>
   <div class="frame-hint">
     若此处空无一物，乃该站闭门拒客 —
     <a href="https://mcsrvstat.us/" target="_blank" rel="noopener">破窗而出 ↗</a>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 颜色代码表 -->
-<div class="win" id="colorWin" style="width:min(460px,92vw);">
+<div class="win" id="colorWin" style="width:min(460px,92vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">MC 颜色代码表</span>
     <div class="win-actions"><button class="win-close">×</button></div>
   </div>
   <div class="win-body">
-    <div class="color-grid" id="colorGrid"></div>
+    <div class="color-grid" id="colorGrid"><span class="color-chip"><i style="background:#000000"></i><b>§0</b>黑色</span><span class="color-chip"><i style="background:#0000AA"></i><b>§1</b>深蓝</span><span class="color-chip"><i style="background:#00AA00"></i><b>§2</b>深绿</span><span class="color-chip"><i style="background:#00AAAA"></i><b>§3</b>深青</span><span class="color-chip"><i style="background:#AA0000"></i><b>§4</b>深红</span><span class="color-chip"><i style="background:#AA00AA"></i><b>§5</b>紫色</span><span class="color-chip"><i style="background:#FFAA00"></i><b>§6</b>金色</span><span class="color-chip"><i style="background:#AAAAAA"></i><b>§7</b>浅灰</span><span class="color-chip"><i style="background:#555555"></i><b>§8</b>深灰</span><span class="color-chip"><i style="background:#5555FF"></i><b>§9</b>蓝色</span><span class="color-chip"><i style="background:#55FF55"></i><b>§a</b>亮绿</span><span class="color-chip"><i style="background:#55FFFF"></i><b>§b</b>青色</span><span class="color-chip"><i style="background:#FF5555"></i><b>§c</b>红色</span><span class="color-chip"><i style="background:#FF55FF"></i><b>§d</b>粉色</span><span class="color-chip"><i style="background:#FFFF55"></i><b>§e</b>黄色</span><span class="color-chip"><i style="background:#FFFFFF"></i><b>§f</b>白色</span></div>
     <div style="font-size:11px;color:var(--ink-subtle);font-family:var(--font-sans);margin-top:14px;">格式代码：</div>
-    <div class="color-grid" id="formatGrid" style="margin-top:8px;"></div>
+    <div class="color-grid" id="formatGrid" style="margin-top:8px;"><span class="color-chip"><b>§k</b>乱码</span><span class="color-chip"><b>§l</b>粗体</span><span class="color-chip"><b>§m</b>删除线</span><span class="color-chip"><b>§n</b>下划线</span><span class="color-chip"><b>§o</b>斜体</span><span class="color-chip"><b>§r</b>重置</span></div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 稀有版本 -->
-<div class="win" id="rareWin" style="width:min(360px,90vw);">
+<div class="win" id="rareWin" style="width:min(360px,90vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">我的世界稀有版本</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -871,10 +872,10 @@ input[type=range]:focus { outline: none; }
     <button class="entry-link" data-frame="我的世界传奇开发版本|https://1835013311.share.123pan.cn/123pan/LbsoTd-gTewd?pwd=sC6M#">我的世界传奇开发版本</button>
     <p style="margin-top:18px;font-size:12px;color:var(--ink-subtle);font-family:var(--font-sans);">其余版本，静候佳音</p>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 关于 -->
-<div class="win" id="aboutWin" style="width:min(380px,90vw);">
+<div class="win" id="aboutWin" style="width:min(380px,90vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">关于本站</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -893,10 +894,10 @@ input[type=range]:focus { outline: none; }
       </p>
     </div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 更新日志 -->
-<div class="win" id="logWin" style="width:min(380px,90vw);">
+<div class="win" id="logWin" style="width:min(380px,90vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">更新日志</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -915,10 +916,10 @@ input[type=range]:focus { outline: none; }
       <li><b>2.1</b> 增补奇巧，修补残缺</li>
     </ul>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- MCJS 内嵌窗口 -->
-<div class="win iframe-win" id="mcWin" style="width:min(860px,92vw);height:min(620px,82vh);">
+<div class="win iframe-win" id="mcWin" style="width:min(860px,92vw);height:min(620px,82vh);" data-inited="1">
   <div class="win-header">
     <span class="win-title">我的世界MCJS · 内嵌窗</span>
     <div class="win-actions">
@@ -927,16 +928,16 @@ input[type=range]:focus { outline: none; }
     </div>
   </div>
   <div class="win-body">
-    <iframe src="https://mcjs.link/" allowfullscreen></iframe>
+    <iframe src="./MC 玩家工具站 · 古风版_files/saved_resource(1).html" allowfullscreen=""></iframe>
   </div>
   <div class="frame-hint">
     若此处空无一物，乃该站闭门拒客 —
     <a href="https://mcjs.link/" target="_blank" rel="noopener">破窗而出 ↗</a>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 内嵌浏览器 -->
-<div class="win iframe-win" id="webWin" style="width:min(860px,92vw);height:min(620px,82vh);">
+<div class="win iframe-win" id="webWin" style="width:min(860px,92vw);height:min(620px,82vh);" data-inited="1">
   <div class="win-header">
     <span class="win-title">游历 · 内嵌浏览器</span>
     <div class="win-actions">
@@ -949,22 +950,22 @@ input[type=range]:focus { outline: none; }
     <button id="webGoBtn" class="top-btn" style="padding:4px 16px;">造访</button>
   </div>
   <div class="win-body">
-    <iframe id="webIframe" src="about:blank" allowfullscreen></iframe>
+    <iframe id="webIframe" src="./MC 玩家工具站 · 古风版_files/saved_resource(2).html" allowfullscreen=""></iframe>
   </div>
   <div class="frame-hint">
     若此处空无一物，乃该站闭门拒客 —
-    <a id="webNewWin" href="#" target="_blank">破窗而出 ↗</a>
+    <a id="webNewWin" href="https://huyxa.pages.dev/#" target="_blank">破窗而出 ↗</a>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 计算器 -->
-<div class="win" id="calcWin" style="width:min(300px,90vw);">
+<div class="win" id="calcWin" style="width:min(300px,90vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">算盘 · 计算器</span>
     <div class="win-actions"><button class="win-close">×</button></div>
   </div>
   <div class="win-body" style="padding:12px;">
-    <input type="text" id="calcDisplay" readonly style="width:100%;text-align:right;font-size:22px;padding:10px;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);margin-bottom:12px;outline:none;font-family:var(--font-sans);">
+    <input type="text" id="calcDisplay" readonly="" style="width:100%;text-align:right;font-size:22px;padding:10px;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);margin-bottom:12px;outline:none;font-family:var(--font-sans);">
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
       <button class="calc-btn" data-val="C">C</button>
       <button class="calc-btn" data-val="(">(</button>
@@ -987,10 +988,10 @@ input[type=range]:focus { outline: none; }
       <button class="calc-btn" data-val="=">=</button>
     </div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 色号推演 -->
-<div class="win" id="colorGenWin" style="width:min(360px,92vw);">
+<div class="win" id="colorGenWin" style="width:min(360px,92vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">色号推演 · 颜色生成</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -1013,10 +1014,10 @@ input[type=range]:focus { outline: none; }
     </div>
     <div id="colorPreview" style="margin-top:12px;height:40px;border:1px solid var(--line);border-radius:4px;background:#b83a2e;"></div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 符箓转换 -->
-<div class="win" id="base64Win" style="width:min(420px,92vw);">
+<div class="win" id="base64Win" style="width:min(420px,92vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">符箓转换 · Base64</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -1032,13 +1033,13 @@ input[type=range]:focus { outline: none; }
     </div>
     <div>
       <div style="font-size:12px;color:var(--ink-subtle);font-family:var(--font-sans);margin-bottom:6px;">符箓</div>
-      <textarea id="b64Output" rows="3" readonly style="width:100%;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);padding:8px;font-family:var(--font-sans);font-size:13px;outline:none;resize:vertical;"></textarea>
+      <textarea id="b64Output" rows="3" readonly="" style="width:100%;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);padding:8px;font-family:var(--font-sans);font-size:13px;outline:none;resize:vertical;"></textarea>
     </div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- JSON 规整 -->
-<div class="win" id="jsonWin" style="width:min(600px,92vw);">
+<div class="win" id="jsonWin" style="width:min(600px,92vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">JSON 规整</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -1054,13 +1055,13 @@ input[type=range]:focus { outline: none; }
     </div>
     <div>
       <div style="font-size:12px;color:var(--ink-subtle);font-family:var(--font-sans);margin-bottom:6px;">输出</div>
-      <textarea id="jsonOutput" rows="5" readonly style="width:100%;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);padding:8px;font-family:monospace;font-size:13px;outline:none;resize:vertical;"></textarea>
+      <textarea id="jsonOutput" rows="5" readonly="" style="width:100%;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);padding:8px;font-family:monospace;font-size:13px;outline:none;resize:vertical;"></textarea>
     </div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- URL 符码 -->
-<div class="win" id="urlWin" style="width:min(600px,92vw);">
+<div class="win" id="urlWin" style="width:min(600px,92vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">URL 符码</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -1076,13 +1077,13 @@ input[type=range]:focus { outline: none; }
     </div>
     <div>
       <div style="font-size:12px;color:var(--ink-subtle);font-family:var(--font-sans);margin-bottom:6px;">输出</div>
-      <textarea id="urlOutput" rows="3" readonly style="width:100%;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);padding:8px;font-family:var(--font-sans);font-size:13px;outline:none;resize:vertical;"></textarea>
+      <textarea id="urlOutput" rows="3" readonly="" style="width:100%;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);padding:8px;font-family:var(--font-sans);font-size:13px;outline:none;resize:vertical;"></textarea>
     </div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- M3U8 / 本地视频影音匣 -->
-<div class="win" id="m3u8Win" style="width:min(860px,92vw);height:min(620px,82vh);">
+<div class="win" id="m3u8Win" style="width:min(860px,92vw);height:min(620px,82vh);" data-inited="1">
   <div class="win-header">
     <span class="win-title">M3U8 影音匣</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -1095,12 +1096,12 @@ input[type=range]:focus { outline: none; }
     </label>
   </div>
   <div class="win-body" style="display:flex;justify-content:center;align-items:center;background:#000;">
-    <video id="m3u8Video" controls style="width:100%;height:100%;max-height:100%;outline:none;"></video>
+    <video id="m3u8Video" controls="" style="width:100%;height:100%;max-height:100%;outline:none;"></video>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 寻迹圆周率 -->
-<div class="win" id="piWin" style="width:min(360px,92vw);">
+<div class="win" id="piWin" style="width:min(360px,92vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">寻迹圆周率</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -1110,13 +1111,13 @@ input[type=range]:focus { outline: none; }
       此术需借 Python 之力，当先备 Python 之境。于圆周率无尽之数中，寻汝生辰之位。
     </p>
     <div style="text-align:center;">
-      <a href="./pifindbirthday.py" download class="entry-link accent" style="padding:10px 24px;">下载 pifindbirthday.py</a>
+      <a href="https://huyxa.pages.dev/pifindbirthday.py" download="" class="entry-link accent" style="padding:10px 24px;">下载 pifindbirthday.py</a>
     </div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 二进制推演 -->
-<div class="win" id="binaryWin" style="width:min(600px,92vw);">
+<div class="win" id="binaryWin" style="width:min(600px,92vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">阴阳推演 · 二进制</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -1132,13 +1133,13 @@ input[type=range]:focus { outline: none; }
     </div>
     <div>
       <div style="font-size:12px;color:var(--ink-subtle);font-family:var(--font-sans);margin-bottom:6px;">输出</div>
-      <textarea id="binOutput" rows="4" readonly style="width:100%;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);padding:8px;font-family:monospace;font-size:13px;outline:none;resize:vertical;"></textarea>
+      <textarea id="binOutput" rows="4" readonly="" style="width:100%;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);padding:8px;font-family:monospace;font-size:13px;outline:none;resize:vertical;"></textarea>
     </div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 漏刻计时 -->
-<div class="win" id="timerWin" style="width:min(340px,92vw);">
+<div class="win" id="timerWin" style="width:min(340px,92vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">漏刻计时</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -1161,10 +1162,10 @@ input[type=range]:focus { outline: none; }
     </div>
     <p style="font-size:11px;color:var(--ink-subtle);font-family:var(--font-sans);">此漏刻可行倒转漏尽，以观岁月。</p>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 门庭洞开 · 路由 -->
-<div class="win" id="routerWin" style="width:min(460px,92vw);">
+<div class="win" id="routerWin" style="width:min(460px,92vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">门庭洞开 · 路由</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -1204,10 +1205,10 @@ input[type=range]:focus { outline: none; }
       <button class="entry-link accent" id="routerGoBtn" style="width:100%;">推门而入 ↗</button>
     </div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 <!-- 器皿探秘 · 设备 -->
-<div class="win" id="deviceWin" style="width:min(460px,92vw);">
+<div class="win" id="deviceWin" style="width:min(460px,92vw);" data-inited="1">
   <div class="win-header">
     <span class="win-title">器皿探秘 · 设备</span>
     <div class="win-actions"><button class="win-close">×</button></div>
@@ -1216,7 +1217,7 @@ input[type=range]:focus { outline: none; }
     <!-- 内容由 JS 注入 -->
     <div style="font-size:13px;color:var(--ink-muted);text-align:center;padding:20px;">正在推演算理…</div>
   </div>
-</div>
+<div class="resize-handle rh-tl"></div><div class="resize-handle rh-tr"></div><div class="resize-handle rh-bl"></div><div class="resize-handle rh-br"></div></div>
 
 
 <script>
@@ -1272,6 +1273,8 @@ input[type=range]:focus { outline: none; }
   const wallpaperVideo = document.getElementById('wallpaperVideo');
   const videoVolumeSlider = document.getElementById('videoVolume');
   const wallOpacitySlider = document.getElementById('wallOpacity');
+
+  let currentLang = localStorage.getItem(LS_LANG) || 'wenyan';
 
   function applyMode(mode) {
     html.dataset.theme = mode;
@@ -1387,33 +1390,40 @@ input[type=range]:focus { outline: none; }
   restoreWallpaper();
 
   /* ============================================================
-     3. 语言
+     3. 语言（与登录页同步）
      ============================================================ */
   const btnLang = document.getElementById('btnLang');
   const langWin = document.getElementById('langWin');
 
   btnLang.addEventListener('click', () => openWinElement(langWin));
 
+  function applyLangState() {
+    document.querySelectorAll('.lang-list li').forEach(li => {
+      li.classList.toggle('active', li.dataset.lang === currentLang);
+    });
+    btnLang.textContent = '语言';
+    renderLoginTip();
+  }
+
   document.querySelectorAll('.lang-list li').forEach(li => {
     li.addEventListener('click', () => {
-      document.querySelectorAll('.lang-list li').forEach(el => el.classList.remove('active'));
-      li.classList.add('active');
-      localStorage.setItem(LS_LANG, li.dataset.lang);
-      btnLang.textContent = '语言';
+      currentLang = li.dataset.lang || 'wenyan';
+      localStorage.setItem(LS_LANG, currentLang);
+      applyLangState();
       closeWinElement(langWin);
     });
   });
 
-  const savedLang = localStorage.getItem(LS_LANG);
-  if (savedLang) {
-    document.querySelectorAll('.lang-list li').forEach(li => {
-      if (li.dataset.lang === savedLang) {
-        li.classList.add('active');
-      } else {
-        li.classList.remove('active');
-      }
-    });
-  }
+  currentLang = localStorage.getItem(LS_LANG) || 'wenyan';
+  applyLangState();
+
+  // 跨标签页同步语言
+  window.addEventListener('storage', (e) => {
+    if (e.key === LS_LANG) {
+      currentLang = e.newValue || 'wenyan';
+      applyLangState();
+    }
+  });
 
   /* ============================================================
      4. 颜色代码表渲染
@@ -2364,11 +2374,12 @@ input[type=range]:focus { outline: none; }
   }
 
   /* ============================================================
-     20. 登录状态渲染
+     20. 登录状态渲染 & 语言同步
      ============================================================ */
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
   }
+
   function renderLoginTip() {
     const tip = document.getElementById('loginTip');
     if (currentUser && currentUser.name) {
@@ -2380,15 +2391,16 @@ input[type=range]:focus { outline: none; }
         }
       } catch(e) {}
       
-      tip.innerHTML = `${avatarUrl}入卷者 · <strong style="font-weight:500;">${escapeHtml(currentUser.name)}</strong>`;
+      const label = currentLang === 'zhCN' ? '用户' : '入卷者';
+      tip.innerHTML = `${avatarUrl}${label} · <strong style="font-weight:500;">${escapeHtml(currentUser.name)}</strong>`;
       tip.href = 'javascript:void(0)';
-      tip.title = '点击查看个人主页';
+      tip.title = currentLang === 'zhCN' ? '点击查看个人主页' : '点击查看个人主页';
       tip.style.display = 'inline-flex';
       tip.style.alignItems = 'center';
     } else {
-      tip.innerHTML = '入卷';
+      tip.innerHTML = currentLang === 'zhCN' ? '登录' : '入卷';
       tip.href = 'login.html';
-      tip.title = '';
+      tip.title = currentLang === 'zhCN' ? '前往登录' : '前往入卷';
       tip.style.display = 'inline-flex';
       tip.style.alignItems = 'center';
     }
@@ -2398,5 +2410,6 @@ input[type=range]:focus { outline: none; }
 })();
 </script>
 
-</body>
-</html>
+
+
+</body></html>

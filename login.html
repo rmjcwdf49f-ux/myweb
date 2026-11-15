@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
+<html lang="zh-CN" data-theme="light"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <!-- IE 强制重定向检测 -->
 <script>
   if (/*@cc_on!@*/false || !!document.documentMode) {
@@ -24,8 +24,8 @@
   --surface: rgba(245,236,215,0.92);
   --surface-solid: #f5ecd7;
   --shadow: 0 16px 48px rgba(60,48,32,0.13);
-  --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
-  --font-sans: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 html[data-theme="dark"] {
   --paper: #1a1712;
@@ -306,17 +306,17 @@ html[data-theme="dark"] .msg.ok { color:#7fbf8f; }
 
 <!-- 背景层 -->
 <div id="wallpaper"></div>
-<video id="wallpaperVideo" autoplay muted loop playsinline></video>
+<video id="wallpaperVideo" autoplay="" muted="" loop="" playsinline=""></video>
 
 <div class="page">
   <header class="topbar">
     <div class="brand" id="brandTitle">墨居<em>·</em>入卷</div>
-    <a class="back-link" href="index.html" id="backLink">← 归去</a>
+    <a class="back-link" href="https://huyxa.pages.dev/index.html" id="backLink">← 归去</a>
   </header>
 
   <main class="main" id="mainArea">
     <!-- 登录窗口 -->
-    <div class="win" id="loginWin" style="width: min(400px, 92vw);">
+    <div class="win" id="loginWin" style="width: min(400px, 92vw); inset: 45.65px auto auto 564px;">
       <div class="win-header">
         <span class="win-title" id="winTitle">入卷 · 题名</span>
         <div class="win-actions">
@@ -330,11 +330,11 @@ html[data-theme="dark"] .msg.ok { color:#7fbf8f; }
         <form id="authForm" autocomplete="off">
           <div class="field">
             <label for="username" id="labelUser">名号</label>
-            <input type="text" id="username" placeholder="如：松风客" maxlength="20" required>
+            <input type="text" id="username" placeholder="如：松风客" maxlength="20" required="">
           </div>
           <div class="field">
             <label for="password" id="labelPwd">密语</label>
-            <input type="password" id="password" placeholder="至少 4 位" minlength="4" required>
+            <input type="password" id="password" placeholder="至少 4 位" minlength="4" required="">
           </div>
           <button type="submit" class="auth-btn" id="submitBtn">题 名 入 卷</button>
         </form>
@@ -365,24 +365,118 @@ html[data-theme="dark"] .msg.ok { color:#7fbf8f; }
   const html = document.documentElement;
 
   /* ============================================================
-     1. 多语言支持同步
+     1. 多语言支持（与主页 moju_lang 同步）
      ============================================================ */
-  const currentLang = localStorage.getItem('moju_lang') || 'wenyan';
-  
-  if (currentLang === 'zhCN') {
-    document.getElementById('brandTitle').innerHTML = '墨居<em>·</em>登录';
-    document.getElementById('backLink').textContent = '← 返回主页';
-    document.getElementById('winTitle').textContent = '入卷 · 登录';
-    document.getElementById('authSub').textContent = '已有账号 · 请登录';
-    document.getElementById('labelUser').textContent = '用户名';
-    document.getElementById('labelPwd').textContent = '密码';
-    document.getElementById('submitBtn').textContent = '登 录';
-    document.getElementById('switchText').textContent = '没有账号？';
-    document.getElementById('switchMode').textContent = '注册';
-    document.getElementById('hintBox').innerHTML = '<strong>说明</strong><br>纯前端 · 账号与密码摘要仅存本地浏览器。密码以 SHA-256 摘要保存，原文不落盘。清空浏览器数据即失效。';
-    document.getElementById('username').placeholder = '请输入用户名';
-    document.getElementById('password').placeholder = '请输入密码（至少 4 位）';
+  const LS_LANG = 'moju_lang';
+
+  const I18N = {
+    wenyan: {
+      brand: '墨居<em>·</em>入卷',
+      back: '← 归去',
+      winTitle: '入卷 · 题名',
+      loginTitle: '入 卷',
+      loginSub: '已有名帖 · 请题旧名',
+      registerTitle: '立 名',
+      registerSub: '新名入卷 · 请题密语',
+      labelUser: '名号',
+      labelPwd: '密语',
+      phUser: '如：松风客',
+      phPwd: '至少 4 位',
+      btnLogin: '题 名 入 卷',
+      btnRegister: '立 名 入 卷',
+      toRegisterText: '初来此地？',
+      toRegisterLink: '另立新名',
+      toLoginText: '已有名帖？',
+      toLoginLink: '题旧名',
+      hint: '<strong>说明</strong><br>纯前端 · 名号与密语摘要仅存本地浏览器。密语以 SHA-256 摘要保存，原文不落盘。清空浏览器数据即散卷。',
+      msgNameShort: '名号至少两字。',
+      msgPwdShort: '密语至少四位。',
+      msgExists: '此名已被题过，请另择一名或切换至「题旧名」。',
+      msgNoUser: '卷中无此名，请先「另立新名」。',
+      msgWrongPwd: '密语不契，请重题。',
+      msgRegisterOk: '立名已成，入卷中…',
+      msgLoginOk: '名帖相合，入卷中…',
+      msgError: '题名时出了岔子，请再试一次。'
+    },
+    zhCN: {
+      brand: '墨居<em>·</em>登录',
+      back: '← 返回主页',
+      winTitle: '入卷 · 登录',
+      loginTitle: '登 录',
+      loginSub: '已有账号 · 请登录',
+      registerTitle: '注 册',
+      registerSub: '创建新账号',
+      labelUser: '用户名',
+      labelPwd: '密码',
+      phUser: '请输入用户名',
+      phPwd: '请输入密码（至少 4 位）',
+      btnLogin: '登 录',
+      btnRegister: '注 册',
+      toRegisterText: '没有账号？',
+      toRegisterLink: '去注册',
+      toLoginText: '已有账号？',
+      toLoginLink: '去登录',
+      hint: '<strong>说明</strong><br>纯前端 · 账号与密码摘要仅存本地浏览器。密码以 SHA-256 摘要保存，原文不落盘。清空浏览器数据即失效。',
+      msgNameShort: '用户名至少 2 个字符。',
+      msgPwdShort: '密码至少 4 位。',
+      msgExists: '该用户名已被注册，请换一个。',
+      msgNoUser: '用户不存在，请先注册。',
+      msgWrongPwd: '密码错误。',
+      msgRegisterOk: '注册成功，正在登录…',
+      msgLoginOk: '登录成功…',
+      msgError: '发生错误，请重试。'
+    }
+  };
+
+  let currentLang = localStorage.getItem(LS_LANG) || 'wenyan';
+  if (!I18N[currentLang]) currentLang = 'wenyan';
+
+  function t(key) {
+    const d = I18N[currentLang] || I18N.wenyan;
+    return d[key] !== undefined ? d[key] : (I18N.wenyan[key] || '');
   }
+
+  const $ = id => document.getElementById(id);
+
+  let isRegisterMode = false;
+
+  function renderMode() {
+    if (isRegisterMode) {
+      $('authTitle').textContent = t('registerTitle');
+      $('authSub').textContent = t('registerSub');
+      $('submitBtn').textContent = t('btnRegister');
+      $('switchText').textContent = t('toLoginText');
+      $('switchMode').textContent = t('toLoginLink');
+    } else {
+      $('authTitle').textContent = t('loginTitle');
+      $('authSub').textContent = t('loginSub');
+      $('submitBtn').textContent = t('btnLogin');
+      $('switchText').textContent = t('toRegisterText');
+      $('switchMode').textContent = t('toRegisterLink');
+    }
+  }
+
+  function applyLang() {
+    document.documentElement.lang = 'zh-CN';
+    $('brandTitle').innerHTML = t('brand');
+    $('backLink').textContent = t('back');
+    $('winTitle').textContent = t('winTitle');
+    $('labelUser').textContent = t('labelUser');
+    $('labelPwd').textContent = t('labelPwd');
+    $('username').placeholder = t('phUser');
+    $('password').placeholder = t('phPwd');
+    $('hintBox').innerHTML = t('hint');
+    renderMode();
+  }
+
+  // 跨标签页同步语言
+  window.addEventListener('storage', (e) => {
+    if (e.key === LS_LANG) {
+      currentLang = e.newValue || 'wenyan';
+      if (!I18N[currentLang]) currentLang = 'wenyan';
+      applyLang();
+    }
+  });
 
   /* ============================================================
      2. 同步主页的主题与背景设置
@@ -393,8 +487,8 @@ html[data-theme="dark"] .msg.ok { color:#7fbf8f; }
   const LS_VID_VOL = 'moju_vid_vol';
   const LS_WALL_OPACITY = 'moju_wall_opacity';
 
-  const wallpaperDiv = document.getElementById('wallpaper');
-  const wallpaperVideo = document.getElementById('wallpaperVideo');
+  const wallpaperDiv = $('wallpaper');
+  const wallpaperVideo = $('wallpaperVideo');
 
   function loadMode() {
     const saved = localStorage.getItem(LS_MODE);
@@ -434,9 +528,9 @@ html[data-theme="dark"] .msg.ok { color:#7fbf8f; }
   /* ============================================================
      3. 登录窗口拖动与缩放逻辑
      ============================================================ */
-  const win = document.getElementById('loginWin');
+  const win = $('loginWin');
   const header = win.querySelector('.win-header');
-  const centerBtn = document.getElementById('centerBtn');
+  const centerBtn = $('centerBtn');
 
   let dragState = null;
   let resizeState = null;
@@ -528,12 +622,12 @@ html[data-theme="dark"] .msg.ok { color:#7fbf8f; }
       const dx = clientX - sx, dy = clientY - sy;
       const right = handle.classList.contains('rh-tr') || handle.classList.contains('rh-br');
       const bottom = handle.classList.contains('rh-bl') || handle.classList.contains('rh-br');
-      
+
       const minW = 280;
       const minH = 300;
       const nw = Math.max(minW, sw + (right ? dx : -dx));
       const nh = Math.max(minH, sh + (bottom ? dy : -dy));
-      
+
       win.style.width = nw + 'px';
       win.style.height = nh + 'px';
       if (!right) win.style.left = (sl + sw - nw) + 'px';
@@ -570,39 +664,23 @@ html[data-theme="dark"] .msg.ok { color:#7fbf8f; }
 
   const LS_USERS = 'moju_users_v1';
   const LS_CURRENT = 'moju_current_user';
-  const authForm = document.getElementById('authForm');
-  const usernameInput = document.getElementById('username');
-  const passwordInput = document.getElementById('password');
-  const submitBtn = document.getElementById('submitBtn');
-  const authTitle = document.getElementById('authTitle');
-  const authSub = document.getElementById('authSub');
-  const switchText = document.getElementById('switchText');
-  const switchModeEl = document.getElementById('switchMode');
-  const msgEl = document.getElementById('msg');
-
-  let isRegisterMode = false;
+  const authForm = $('authForm');
+  const usernameInput = $('username');
+  const passwordInput = $('password');
+  const submitBtn = $('submitBtn');
+  const switchText = $('switchText');
+  const switchModeEl = $('switchMode');
+  const msgEl = $('msg');
 
   function getUsers() {
     try { return JSON.parse(localStorage.getItem(LS_USERS) || '{}'); } catch (e) { return {}; }
   }
   function saveUsers(u) { localStorage.setItem(LS_USERS, JSON.stringify(u)); }
-  function setMsg(t, type) { msgEl.textContent = t; msgEl.className = 'msg ' + (type || ''); }
+  function setMsg(text, type) { msgEl.textContent = text; msgEl.className = 'msg ' + (type || ''); }
 
   function setMode(register) {
     isRegisterMode = register;
-    if (register) {
-      authTitle.textContent = currentLang === 'zhCN' ? '注 册' : '立 名';
-      authSub.textContent = currentLang === 'zhCN' ? '创建新账号' : '新名入卷 · 请题密语';
-      submitBtn.textContent = currentLang === 'zhCN' ? '注 册' : '立 名 入 卷';
-      switchText.textContent = currentLang === 'zhCN' ? '已有账号？' : '已有名帖？';
-      switchModeEl.textContent = currentLang === 'zhCN' ? '去登录' : '题旧名';
-    } else {
-      authTitle.textContent = currentLang === 'zhCN' ? '登 录' : '入 卷';
-      authSub.textContent = currentLang === 'zhCN' ? '已有账号 · 请登录' : '已有名帖 · 请题旧名';
-      submitBtn.textContent = currentLang === 'zhCN' ? '登 录' : '题 名 入 卷';
-      switchText.textContent = currentLang === 'zhCN' ? '没有账号？' : '初来此地？';
-      switchModeEl.textContent = currentLang === 'zhCN' ? '去注册' : '另立新名';
-    }
+    renderMode();
     setMsg('', '');
   }
 
@@ -616,8 +694,8 @@ html[data-theme="dark"] .msg.ok { color:#7fbf8f; }
     e.preventDefault();
     const name = usernameInput.value.trim();
     const pwd = passwordInput.value;
-    if (!name || name.length < 2) { setMsg(currentLang === 'zhCN' ? '用户名至少2个字符' : '名号至少两字。', 'err'); return; }
-    if (!pwd || pwd.length < 4) { setMsg(currentLang === 'zhCN' ? '密码至少4位' : '密语至少四位。', 'err'); return; }
+    if (!name || name.length < 2) { setMsg(t('msgNameShort'), 'err'); return; }
+    if (!pwd || pwd.length < 4) { setMsg(t('msgPwdShort'), 'err'); return; }
 
     submitBtn.disabled = true;
     const originalText = submitBtn.textContent;
@@ -628,21 +706,21 @@ html[data-theme="dark"] .msg.ok { color:#7fbf8f; }
       const hash = await sha256(name + '::' + pwd);
 
       if (isRegisterMode) {
-        if (users[name]) { setMsg(currentLang === 'zhCN' ? '该用户名已被注册，请换一个。' : '此名已被题过，请另择一名或切换至「题旧名」。', 'err'); return; }
+        if (users[name]) { setMsg(t('msgExists'), 'err'); return; }
         users[name] = { name, hash, createdAt: Date.now() };
         saveUsers(users);
         localStorage.setItem(LS_CURRENT, JSON.stringify({ name, loginAt: Date.now() }));
-        setMsg(currentLang === 'zhCN' ? '注册成功，正在登录…' : '立名已成，入卷中…', 'ok');
+        setMsg(t('msgRegisterOk'), 'ok');
         setTimeout(() => { window.location.href = 'index.html'; }, 500);
       } else {
-        if (!users[name]) { setMsg(currentLang === 'zhCN' ? '用户不存在，请先注册。' : '卷中无此名，请先「另立新名」。', 'err'); return; }
-        if (users[name].hash !== hash) { setMsg(currentLang === 'zhCN' ? '密码错误。' : '密语不契，请重题。', 'err'); return; }
+        if (!users[name]) { setMsg(t('msgNoUser'), 'err'); return; }
+        if (users[name].hash !== hash) { setMsg(t('msgWrongPwd'), 'err'); return; }
         localStorage.setItem(LS_CURRENT, JSON.stringify({ name, loginAt: Date.now() }));
-        setMsg(currentLang === 'zhCN' ? '登录成功…' : '名帖相合，入卷中…', 'ok');
+        setMsg(t('msgLoginOk'), 'ok');
         setTimeout(() => { window.location.href = 'index.html'; }, 500);
       }
     } catch (err) {
-      setMsg(currentLang === 'zhCN' ? '发生错误，请重试。' : '题名时出了岔子，请再试一次。', 'err');
+      setMsg(t('msgError'), 'err');
       console.error(err);
     } finally {
       submitBtn.disabled = false;
@@ -650,8 +728,12 @@ html[data-theme="dark"] .msg.ok { color:#7fbf8f; }
     }
   });
 
+  /* ============================================================
+     5. 初始化语言
+     ============================================================ */
+  applyLang();
+
 })();
 </script>
 
-</body>
-</html>
+</body></html>

@@ -1,14 +1,9 @@
 <!DOCTYPE html>
-<!-- saved from url=(0024)https://huyxa.pages.dev/ -->
-<html lang="zh-CN" data-theme="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-<script>
-  if (/*@cc_on!@*/false || !!document.documentMode) {
-    window.location.href = 'ie.html';
-  }
-</script>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MC 玩家工具站 · 古风版</title>
+<title>Huyxa的工具站</title>
 <style>
 /* ========== 主题配色 ========== */
 :root, html[data-theme="light"] {
@@ -23,8 +18,8 @@
   --surface: rgba(245,236,215,0.92);
   --surface-solid: #f5ecd7;
   --shadow: 0 16px 48px rgba(60,48,32,0.13);
-  --font-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Segoe UI", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 html[data-theme="dark"] {
   --paper: #1a1712; --paper-deep: #221e17; --ink: #e6dcc8; --ink-muted: #a89a82; --ink-subtle: #6b604f;
@@ -370,6 +365,71 @@ input[type=range]:focus { outline: none; }
 .device-row span:first-child { color: var(--ink-muted); }
 .device-row span:last-child { color: var(--ink); font-weight: 500; text-align: right; word-break: break-all; max-width: 60%;}
 
+/* ====== 开场屏幕 ====== */
+#introOverlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--paper);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity .8s ease, visibility .8s;
+  pointer-events: all;
+}
+#introOverlay.hide {
+  opacity: 0; visibility: hidden; pointer-events: none;
+}
+.intro-title {
+  font-size: clamp(32px, 6vw, 64px);
+  font-weight: 400;
+  letter-spacing: .16em;
+  color: var(--ink);
+  margin-bottom: 24px;
+  text-align: center;
+  opacity: 0;
+  animation: fadeUp .8s ease forwards;
+  animation-delay: .2s;
+}
+.intro-title em { font-style: normal; color: var(--ink); }
+.intro-slogan {
+  font-size: clamp(16px, 2.4vw, 24px);
+  letter-spacing: .3em;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  text-align: center;
+  min-height: 1.6em;
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0 20px;
+}
+.intro-slogan span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: charFade .45s ease forwards;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes charFade {
+  to { opacity: 1; transform: translateY(0); }
+}
+.intro-hint {
+  margin-top: 40px;
+  font-size: 12px;
+  color: var(--vermilion);
+  letter-spacing: .18em;
+  font-family: var(--font-sans);
+  opacity: 0;
+  animation: fadeUp .8s ease forwards;
+  animation-delay: .4s;
+  cursor: pointer;
+  border-bottom: 1px dashed var(--vermilion);
+  padding-bottom: 4px;
+  transition: color .2s, border-color .2s;
+}
+.intro-hint:hover { color: var(--gold); border-color: var(--gold); }
+
 @media (max-width: 768px) {
   .topbar { padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
   .brand { width: 100%; text-align: center; font-size: 16px; }
@@ -385,17 +445,25 @@ input[type=range]:focus { outline: none; }
 </head>
 <body>
 
+<!-- ===== 开场屏幕 ===== -->
+<div id="introOverlay">
+  <div class="intro-title">Huyxa<em>的</em>工具站</div>
+  <div class="intro-slogan" id="introSlogan"></div>
+  <div class="intro-hint" id="introHint">轻触以入 →</div>
+</div>
+
 <div id="wallpaper"></div>
 <video id="wallpaperVideo" autoplay muted loop playsinline></video>
 
 <div class="page">
 
   <header class="topbar">
-    <div class="brand">MC<em>·</em>玩家工具站</div>
+    <div class="brand">Huyxa<em>·</em>工具站</div>
     <div class="topbar-right">
       <button type="button" class="top-btn music-btn" id="musicBtn" title="音乐盒">
         <span id="musicText">音乐盒</span>
       </button>
+      <button type="button" class="top-btn" id="btnApp">获取APP</button>
       <button type="button" class="top-btn" id="btnDouyin">作者抖音</button>
       <button type="button" class="top-btn" id="btnLang">语言</button>
       <a class="top-btn login-btn" id="loginTip" href="login.html" title="前往入卷" style="display: inline-flex; align-items: center;">入卷</a>
@@ -410,7 +478,7 @@ input[type=range]:focus { outline: none; }
   <main class="main">
 
     <div class="hero-title fade-item visible">
-      <h1><span>MC 玩家工具站</span></h1>
+      <h1><span>Huyxa·工具站</span></h1>
       <p class="hero-sub">方块千秋 · 自留雅地</p>
     </div>
 
@@ -497,7 +565,7 @@ input[type=range]:focus { outline: none; }
 
   </main>
 
-  <footer class="footer">MC 玩家工具站 · 古风版 · 纯前端</footer>
+  <footer class="footer">Huyxa·工具站 · 古风版 · 纯前端</footer>
 </div>
 
 <button id="backTop" title="返回顶部">↑</button>
@@ -724,6 +792,9 @@ input[type=range]:focus { outline: none; }
       <li><b>1.7</b> 铺设背景</li>
       <li><b>2.0</b> 推倒重来，重塑古风</li>
       <li><b>2.1</b> 增补奇巧，修补残缺</li>
+      <li><b>2.2</b> 更名 Huyxa的工具站 · 增开场 · 加APP获取</li>
+      <li><b>2.3</b> 调整标题符号与字体</li>
+      <li><b>2.4</b> 开场提示语跟随主题色</li>
     </ul>
   </div>
 </div>
@@ -1027,6 +1098,39 @@ input[type=range]:focus { outline: none; }
   let currentLang = localStorage.getItem(LS_LANG) || 'wenyan';
   let currentUser = null;
   try { currentUser = JSON.parse(localStorage.getItem(LS_CURRENT) || 'null'); } catch (e) {}
+
+  /* ===== 开场屏幕 ===== */
+  (function initIntro() {
+    const overlay = $('introOverlay');
+    const sloganEl = $('introSlogan');
+    const hint = $('introHint');
+
+    // 文言文欢迎标语
+    const sloganText = '欢迎光临此间雅地，奇巧百宝尽在其中。';
+    // 逐个字创建 span
+    sloganText.split('').forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.textContent = ch;
+      span.style.animationDelay = (0.6 + i * 0.07) + 's';
+      sloganEl.appendChild(span);
+    });
+
+    function dismiss() {
+      overlay.classList.add('hide');
+      setTimeout(() => {
+        overlay.style.display = 'none';
+      }, 800);
+    }
+
+    // 点击提示或遮罩关闭
+    hint.addEventListener('click', dismiss);
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) dismiss();
+    });
+
+    // 3.8 秒后自动关闭（等待文字动画完成）
+    setTimeout(dismiss, 3800);
+  })();
 
   /* ===== 1. 主题 & 壁纸 ===== */
   const wallpaperDiv = $('wallpaper');
@@ -1536,6 +1640,24 @@ input[type=range]:focus { outline: none; }
   bindClick('btnDevice', () => {
     updateDeviceInfo();
     openWinElement($('deviceWin'));
+  });
+
+  // 获取APP：下载快捷工具.py
+  bindClick('btnApp', () => {
+    const a = document.createElement('a');
+    a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(
+      '# -*- coding: utf-8 -*-\n' +
+      '"""Huyxa的工具站 · 快捷工具"""\n\n' +
+      'def main():\n' +
+      '    print("欢迎使用 Huyxa的工具站 快捷工具")\n' +
+      '    print("此脚本为示例，可自由修改。")\n\n' +
+      'if __name__ == "__main__":\n' +
+      '    main()\n'
+    );
+    a.download = '快捷工具.py';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   });
 
   document.querySelectorAll('[data-frame]').forEach(btn => {
@@ -2065,4 +2187,5 @@ input[type=range]:focus { outline: none; }
 })();
 </script>
 
-</body></html>
+</body>
+</html>

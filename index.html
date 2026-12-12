@@ -797,6 +797,7 @@ input[type=range]:focus { outline: none; }
       <li><b>2.3</b> 调整标题符号与字体</li>
       <li><b>2.4</b> 开场提示语跟随主题色</li>
       <li><b>2.5</b> 新增「哈希推演 · HASH」工具</li>
+      <li><b>2.6</b> APP下载链接指向本地快捷工具.py</li>
     </ul>
   </div>
 </div>
@@ -1716,18 +1717,10 @@ input[type=range]:focus { outline: none; }
     openWinElement($('deviceWin'));
   });
 
-  // 获取APP：下载快捷工具.py
+  // 获取APP：直接指向同目录下的快捷工具.py
   bindClick('btnApp', () => {
     const a = document.createElement('a');
-    a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(
-      '# -*- coding: utf-8 -*-\n' +
-      '"""Huyxa的工具站 · 快捷工具"""\n\n' +
-      'def main():\n' +
-      '    print("欢迎使用 Huyxa的工具站 快捷工具")\n' +
-      '    print("此脚本为示例，可自由修改。")\n\n' +
-      'if __name__ == "__main__":\n' +
-      '    main()\n'
-    );
+    a.href = '快捷工具.py';
     a.download = '快捷工具.py';
     document.body.appendChild(a);
     a.click();

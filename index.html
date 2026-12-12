@@ -544,6 +544,7 @@ input[type=range]:focus { outline: none; }
         <button type="button" class="entry-link" id="btnBase64">符箓转换 · Base64</button>
         <button type="button" class="entry-link" id="btnJson">JSON 规整</button>
         <button type="button" class="entry-link" id="btnUrl">URL 符码</button>
+        <button type="button" class="entry-link" id="btnHash">哈希推演 · HASH</button>
         <button type="button" class="entry-link" id="btnM3u8">M3U8 影音匣</button>
         <button type="button" class="entry-link" id="btnPi">寻迹圆周率</button>
         <button type="button" class="entry-link" id="btnBinary">阴阳推演 · 二进制</button>
@@ -795,6 +796,7 @@ input[type=range]:focus { outline: none; }
       <li><b>2.2</b> 更名 Huyxa的工具站 · 增开场 · 加APP获取</li>
       <li><b>2.3</b> 调整标题符号与字体</li>
       <li><b>2.4</b> 开场提示语跟随主题色</li>
+      <li><b>2.5</b> 新增「哈希推演 · HASH」工具</li>
     </ul>
   </div>
 </div>
@@ -952,6 +954,77 @@ input[type=range]:focus { outline: none; }
     <div>
       <div style="font-size:12px;color:var(--ink-subtle);font-family:var(--font-sans);margin-bottom:6px;">输出</div>
       <textarea id="urlOutput" rows="3" readonly style="width:100%;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);padding:8px;font-family:var(--font-sans);font-size:13px;outline:none;resize:vertical;"></textarea>
+    </div>
+  </div>
+</div>
+
+<div class="win" id="hashWin" style="width:min(600px,92vw);">
+  <div class="win-header">
+    <span class="win-title">哈希推演 · HASH</span>
+    <div class="win-actions"><button type="button" class="win-close">×</button></div>
+  </div>
+  <div class="win-body">
+    <div style="display:flex;gap:8px;margin-bottom:16px;">
+      <button type="button" id="hashModeText" class="top-btn active" style="flex:1;justify-content:center;border-color:var(--vermilion);color:var(--vermilion);">文本哈希</button>
+      <button type="button" id="hashModeFile" class="top-btn" style="flex:1;justify-content:center;">文件哈希</button>
+    </div>
+
+    <!-- 文本模式 -->
+    <div id="hashTextArea">
+      <div style="margin-bottom:10px;">
+        <div style="font-size:12px;color:var(--ink-subtle);font-family:var(--font-sans);margin-bottom:6px;">输入文本</div>
+        <textarea id="hashTextInput" rows="4" style="width:100%;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);padding:8px;font-family:var(--font-sans);font-size:13px;outline:none;resize:vertical;" placeholder="在此输入需要计算哈希的文本..."></textarea>
+      </div>
+      <button type="button" id="hashCalcTextBtn" class="entry-link accent" style="width:100%;padding:10px;text-align:center;margin-bottom:16px;">计算哈希</button>
+    </div>
+
+    <!-- 文件模式 -->
+    <div id="hashFileArea" style="display:none;">
+      <div style="margin-bottom:10px;">
+        <label class="upload-label" style="display:block;padding:16px 8px;border:1px dashed var(--line);cursor:pointer;text-align:center;margin-bottom:10px;">
+          择本地文件<input type="file" id="hashFileInput" style="display:none;">
+        </label>
+        <div id="hashFileName" style="font-size:12px;color:var(--ink-muted);font-family:var(--font-sans);text-align:center;margin-bottom:10px;display:none;"></div>
+      </div>
+      <button type="button" id="hashCalcFileBtn" class="entry-link accent" style="width:100%;padding:10px;text-align:center;margin-bottom:16px;">计算哈希</button>
+    </div>
+
+    <!-- 结果展示区 -->
+    <div id="hashResultArea" style="display:none;">
+      <div style="border-top:1px dashed var(--line);padding-top:14px;">
+        <div style="font-size:12px;color:var(--ink-subtle);font-family:var(--font-sans);margin-bottom:10px;">计算结果：</div>
+        
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-family:var(--font-sans);color:var(--ink-muted);margin-bottom:4px;">
+              <span>MD5</span>
+              <span class="hash-copy" data-target="hashMd5" style="cursor:pointer;color:var(--vermilion);">复制</span>
+            </div>
+            <textarea id="hashMd5" readonly rows="1" style="width:100%;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);padding:8px;font-family:monospace;font-size:12px;outline:none;resize:none;"></textarea>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-family:var(--font-sans);color:var(--ink-muted);margin-bottom:4px;">
+              <span>SHA-1</span>
+              <span class="hash-copy" data-target="hashSha1" style="cursor:pointer;color:var(--vermilion);">复制</span>
+            </div>
+            <textarea id="hashSha1" readonly rows="1" style="width:100%;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);padding:8px;font-family:monospace;font-size:12px;outline:none;resize:none;"></textarea>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-family:var(--font-sans);color:var(--ink-muted);margin-bottom:4px;">
+              <span>SHA-256</span>
+              <span class="hash-copy" data-target="hashSha256" style="cursor:pointer;color:var(--vermilion);">复制</span>
+            </div>
+            <textarea id="hashSha256" readonly rows="1" style="width:100%;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);padding:8px;font-family:monospace;font-size:12px;outline:none;resize:none;"></textarea>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-family:var(--font-sans);color:var(--ink-muted);margin-bottom:4px;">
+              <span>SHA-512</span>
+              <span class="hash-copy" data-target="hashSha512" style="cursor:pointer;color:var(--vermilion);">复制</span>
+            </div>
+            <textarea id="hashSha512" readonly rows="1" style="width:100%;border:1px solid var(--line);background:var(--paper-deep);color:var(--ink);padding:8px;font-family:monospace;font-size:12px;outline:none;resize:none;"></textarea>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -1632,6 +1705,7 @@ input[type=range]:focus { outline: none; }
   bindClick('btnBase64', () => openWinElement($('base64Win')));
   bindClick('btnJson', () => openWinElement($('jsonWin')));
   bindClick('btnUrl', () => openWinElement($('urlWin')));
+  bindClick('btnHash', () => openWinElement($('hashWin')));
   bindClick('btnM3u8', () => openWinElement($('m3u8Win')));
   bindClick('btnPi', () => openWinElement($('piWin')));
   bindClick('btnBinary', () => openWinElement($('binaryWin')));
@@ -1824,7 +1898,161 @@ input[type=range]:focus { outline: none; }
     catch (e) { urlOutput.value = '解码失败：' + e.message; }
   });
 
-  /* ===== 14. M3U8 ===== */
+  /* ===== 14. 哈希推演 ===== */
+  let cryptoJsLoaded = false;
+  let selectedFile = null;
+
+  function loadCryptoJs() {
+    return new Promise((resolve, reject) => {
+      if (window.CryptoJS) return resolve(window.CryptoJS);
+      if (cryptoJsLoaded) return reject(new Error('CryptoJS 正在加载中'));
+      cryptoJsLoaded = true;
+      const script = document.createElement('script');
+      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js';
+      script.onload = () => resolve(window.CryptoJS);
+      script.onerror = () => {
+        cryptoJsLoaded = false;
+        reject(new Error('CryptoJS 加载失败，请检查网络'));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  // 模式切换
+  const hashModeText = $('hashModeText');
+  const hashModeFile = $('hashModeFile');
+  const hashTextArea = $('hashTextArea');
+  const hashFileArea = $('hashFileArea');
+  const hashResultArea = $('hashResultArea');
+
+  if (hashModeText && hashModeFile) {
+    hashModeText.addEventListener('click', () => {
+      hashModeText.style.borderColor = 'var(--vermilion)';
+      hashModeText.style.color = 'var(--vermilion)';
+      hashModeFile.style.borderColor = 'var(--line)';
+      hashModeFile.style.color = 'var(--ink)';
+      hashTextArea.style.display = 'block';
+      hashFileArea.style.display = 'none';
+      hashResultArea.style.display = 'none';
+    });
+
+    hashModeFile.addEventListener('click', () => {
+      hashModeFile.style.borderColor = 'var(--vermilion)';
+      hashModeFile.style.color = 'var(--vermilion)';
+      hashModeText.style.borderColor = 'var(--line)';
+      hashModeText.style.color = 'var(--ink)';
+      hashFileArea.style.display = 'block';
+      hashTextArea.style.display = 'none';
+      hashResultArea.style.display = 'none';
+    });
+  }
+
+  // 文件选择
+  const hashFileInput = $('hashFileInput');
+  const hashFileName = $('hashFileName');
+  if (hashFileInput) {
+    hashFileInput.addEventListener('change', function () {
+      if (this.files && this.files[0]) {
+        selectedFile = this.files[0];
+        hashFileName.textContent = '已选文件：' + selectedFile.name + ' (' + (selectedFile.size / 1024).toFixed(2) + ' KB)';
+        hashFileName.style.display = 'block';
+      } else {
+        selectedFile = null;
+        hashFileName.style.display = 'none';
+      }
+    });
+  }
+
+  // 显示结果
+  function showHashResult(md5, sha1, sha256, sha512) {
+    $('hashMd5').value = md5;
+    $('hashSha1').value = sha1;
+    $('hashSha256').value = sha256;
+    $('hashSha512').value = sha512;
+    hashResultArea.style.display = 'block';
+  }
+
+  // 文本计算
+  bindClick('hashCalcTextBtn', async () => {
+    const text = $('hashTextInput').value;
+    if (!text) return alert('请输入需要计算哈希的文本。');
+    try {
+      const CryptoJS = await loadCryptoJs();
+      const md5 = CryptoJS.MD5(text).toString();
+      const sha1 = CryptoJS.SHA1(text).toString();
+      const sha256 = CryptoJS.SHA256(text).toString();
+      const sha512 = CryptoJS.SHA512(text).toString();
+      showHashResult(md5, sha1, sha256, sha512);
+    } catch (e) {
+      alert(e.message);
+    }
+  });
+
+  // 文件计算
+  bindClick('hashCalcFileBtn', async () => {
+    if (!selectedFile) return alert('请先选择需要计算哈希的文件。');
+
+    try {
+      const CryptoJS = await loadCryptoJs();
+      
+      // 如果文件较小（< 20MB），直接一次性计算，速度快
+      if (selectedFile.size < 20 * 1024 * 1024) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const wordArray = CryptoJS.lib.WordArray.create(e.target.result);
+          const md5 = CryptoJS.MD5(wordArray).toString();
+          const sha1 = CryptoJS.SHA1(wordArray).toString();
+          const sha256 = CryptoJS.SHA256(wordArray).toString();
+          const sha512 = CryptoJS.SHA512(wordArray).toString();
+          showHashResult(md5, sha1, sha256, sha512);
+        };
+        reader.readAsArrayBuffer(selectedFile);
+        return;
+      }
+
+      // 大文件分块读取计算 (这里以 SHA-256 为例，为了同时计算所有算法，需要分别处理各算法的增量计算)
+      // 由于 CryptoJS 官方 API 对增量计算支持较弱，为了兼容性，这里对大文件依然采用一次性读取（可能卡顿），
+      // 如果确实需要处理 GB 级大文件，推荐使用更专业的库如 SparkMD5 (仅支持MD5)，但这里为了功能完整性，暂用单次读取。
+      // 若文件过大，会在读取时提示用户。
+      alert('文件较大（超过20MB），读取和计算可能需要较长时间，请耐心等待。');
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const wordArray = CryptoJS.lib.WordArray.create(e.target.result);
+        const md5 = CryptoJS.MD5(wordArray).toString();
+        const sha1 = CryptoJS.SHA1(wordArray).toString();
+        const sha256 = CryptoJS.SHA256(wordArray).toString();
+        const sha512 = CryptoJS.SHA512(wordArray).toString();
+        showHashResult(md5, sha1, sha256, sha512);
+      };
+      reader.readAsArrayBuffer(selectedFile);
+
+    } catch (e) {
+      alert(e.message);
+    }
+  });
+
+  // 复制功能
+  document.querySelectorAll('.hash-copy').forEach(el => {
+    el.addEventListener('click', function() {
+      const targetId = this.dataset.target;
+      const targetEl = $(targetId);
+      if (targetEl && targetEl.value) {
+        navigator.clipboard.writeText(targetEl.value).then(() => {
+          const originalText = this.textContent;
+          this.textContent = '已复制';
+          this.style.color = 'var(--gold)';
+          setTimeout(() => {
+            this.textContent = originalText;
+            this.style.color = 'var(--vermilion)';
+          }, 1500);
+        }).catch(() => {
+          alert('复制失败，请手动选择复制。');
+        });
+      }
+    });
+  });
+
+  /* ===== 15. M3U8 ===== */
   const m3u8Input = $('m3u8Input');
   const m3u8PlayBtn = $('m3u8PlayBtn');
   const m3u8Video = $('m3u8Video');
@@ -1886,7 +2114,7 @@ input[type=range]:focus { outline: none; }
     this.value = '';
   });
 
-  /* ===== 15. 个人主页 ===== */
+  /* ===== 16. 个人主页 ===== */
   const profileWin = $('profileWin');
   const profName = $('profName');
   const profGender = $('profGender');
@@ -1969,7 +2197,7 @@ input[type=range]:focus { outline: none; }
     }
   });
 
-  /* ===== 16. 阴阳推演 ===== */
+  /* ===== 17. 阴阳推演 ===== */
   const binInput = $('binInput');
   const binOutput = $('binOutput');
   bindClick('textToBinBtn', () => {
@@ -1997,7 +2225,7 @@ input[type=range]:focus { outline: none; }
     }
   });
 
-  /* ===== 17. 漏刻计时 ===== */
+  /* ===== 18. 漏刻计时 ===== */
   let timerInterval = null;
   let timerSecondsLeft = 0;
   let isTimerRunning = false;
@@ -2059,7 +2287,7 @@ input[type=range]:focus { outline: none; }
     syncTimerInputs();
   });
 
-  /* ===== 18. 路由轮盘 ===== */
+  /* ===== 19. 路由轮盘 ===== */
   const wheelStates = [
     { items: ['192', '10', '172'], idx: 0 },
     { items: ['168', '0', '16'], idx: 0 },
@@ -2100,7 +2328,7 @@ input[type=range]:focus { outline: none; }
     closeWinElement($('routerWin'));
   });
 
-  /* ===== 19. 设备信息 ===== */
+  /* ===== 20. 设备信息 ===== */
   async function updateDeviceInfo() {
     const body = $('deviceInfoBody');
     if (!body) return;
@@ -2155,7 +2383,7 @@ input[type=range]:focus { outline: none; }
     `;
   }
 
-  /* ===== 20. 登录状态渲染 ===== */
+  /* ===== 21. 登录状态渲染 ===== */
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
   }
